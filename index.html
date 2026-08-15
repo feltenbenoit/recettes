@@ -3,37 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mes Recettes</title>
 
-    <link rel="stylesheet" href="style.css">
+    <title>Mes recettes</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<header>
-    <h1>🍳 Mes Recettes</h1>
-    <input type="text" id="search" placeholder="Rechercher une recette...">
-</header>
+    <header>
+        <h1>Mes recettes</h1>
 
-<main id="recipes"></main>
-
-<div id="overlay" class="hidden">
-    <div class="hidden" id="modal">
-        <button id="close">✖</button>
-        <h2 id="title"></h2>
-        <div id="content">
-            <div id="ingredients" class="content-div">
-                <label for="liste-ingredients" class="liste-label">Ingrédients</label>
-                <ul id="liste-ingredients" class="content-liste"></ul>
-            </div>
-            <div id="preparation" class="content-div">
-                <label for="liste-preparation" class="liste-label">Préparation</label>
-                <ul id="liste-preparation" class="content-liste"></ul>
-            </div>
+        <div class="search-container">
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Rechercher une recette..."
+                autocomplete="off"
+            >
         </div>
-    </div>
-</div>
+    </header>
 
-<script src="script.js"></script>
+
+    <main>
+
+        <!-- PAGE D'ACCUEIL -->
+        <section id="home-page">
+
+            <div id="recipes-container">
+
+                <!-- La card d'ajout est créée en JS -->
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE DETAIL D'UNE RECETTE -->
+        <section id="recipe-page" class="hidden">
+
+            <button id="back-button" class="back-button">
+                ← Retour
+            </button>
+
+            <div id="recipe-details">
+                <!-- Contenu généré en JS -->
+            </div>
+
+        </section>
+
+
+        <!-- FORMULAIRE -->
+        <section id="form-page" class="hidden">
+
+            <button id="form-back-button" class="back-button">
+                ← Retour
+            </button>
+
+            <div class="form-container">
+
+                <h2 id="form-title">Ajouter une recette</h2>
+
+                <form id="recipe-form">
+
+                    <div class="form-group">
+                        <label for="recipe-name">
+                            Nom de la recette
+                        </label>
+
+                        <input
+                            type="text"
+                            id="recipe-name"
+                            required
+                            placeholder="Ex : Lasagnes"
+                        >
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="recipe-category">
+                                Catégorie
+                            </label>
+
+                            <select id="recipe-category">
+                                <option value="Plat">Plat</option>
+                                <option value="Entrée">Entrée</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Petit-déjeuner">
+                                    Petit-déjeuner
+                                </option>
+                                <option value="Apéritif">Apéritif</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="recipe-duration">
+                                Durée (min)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="recipe-duration"
+                                min="1"
+                                placeholder="30"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="recipe-description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="recipe-description"
+                            placeholder="Une petite description de la recette..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="recipe-ingredients">
+                            Ingrédients
+                        </label>
+
+                        <textarea
+                            id="recipe-ingredients"
+                            placeholder="200g de farine&#10;2 œufs&#10;100g de sucre"
+                        ></textarea>
+
+                        <small>
+                            Un ingrédient par ligne
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="recipe-steps">
+                            Préparation
+                        </label>
+
+                        <textarea
+                            id="recipe-steps"
+                            placeholder="Préchauffer le four...&#10;Mélanger les ingrédients...&#10;Enfourner..."
+                        ></textarea>
+
+                        <small>
+                            Une étape par ligne
+                        </small>
+
+                    </div>
+
+
+                    <button type="submit" class="primary-button">
+                        Enregistrer
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/recipes.js"></script>
+    <script src="js/app.js"></script>
 
 </body>
 </html>
