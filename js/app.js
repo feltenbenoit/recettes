@@ -49,7 +49,7 @@ function displayRecipes(recipeList = recipes) {
         const card = document.createElement("div");
 
         card.classList.add("recipe-card");
-        difficulteColors = {"facile": "lightgreen", "moyen": "orange", "difficile": "lightred"};
+        difficulteColors = {"facile": "lightgreen", "moyen": "lightorange", "difficile": "lightred"};
         diffColor = difficulteColors[recipe.difficulte];
         card.innerHTML = `
             <div class="recipe-card-content">
@@ -251,6 +251,9 @@ recipeForm.addEventListener("submit", (event) => {
     const category =
         document.getElementById("recipe-category").value;
 
+    const difficulte =
+        document.getElementById("recipe-difficulte").value;
+
     const duration =
         document.getElementById("recipe-duration").value;
 
@@ -280,6 +283,7 @@ recipeForm.addEventListener("submit", (event) => {
         recipe.name = name;
         recipe.category = category;
         recipe.duration = duration;
+        recipe.difficulte = difficulte;
         recipe.description = description;
         recipe.ingredients = ingredients;
         recipe.steps = steps;
