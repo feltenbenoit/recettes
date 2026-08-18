@@ -247,17 +247,13 @@ main {
 
 
 .recipe-section li {
-    margin-bottom: 10px;
-
-    line-height: 1.5;
+    line-height: 1.8;
 }
 
 
 .recipe-actions {
     display: flex;
-
     gap: 10px;
-
     margin-top: 40px;
 }
 
@@ -367,9 +363,7 @@ main {
 
 .form-row {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     gap: 15px;
 }
 

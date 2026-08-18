@@ -16,6 +16,7 @@ const formBackButton = document.getElementById("form-back-button");
 const formTitle = document.getElementById("form-title");
 
 let editingRecipeId = null;
+const difficulteColors = {"Facile": "lightgreen", "Moyen": "orange", "Difficile": "lightred"};
 
 
 // =========================
@@ -49,8 +50,8 @@ function displayRecipes(recipeList = recipes) {
         const card = document.createElement("div");
 
         card.classList.add("recipe-card");
-        difficulteColors = {"facile": "lightgreen", "moyen": "lightorange", "difficile": "lightred"};
         diffColor = difficulteColors[recipe.difficulte];
+        
         card.innerHTML = `
             <div class="recipe-card-content">
 
@@ -96,12 +97,18 @@ function openRecipe(recipeId) {
         return;
     }
 
+    diffColor = difficulteColors[recipe.difficulte];
+
     recipeDetails.innerHTML = `
 
         <div class="recipe-header">
 
             <span class="recipe-category">
                 ${recipe.category}
+            </span>
+
+            <span class="recipe-difficulte" style="background-color: ${diffColor};">
+                ${recipe.difficulte}
             </span>
 
             <h1>${recipe.name}</h1>
@@ -218,6 +225,9 @@ function openEditForm(recipeId) {
 
     document.getElementById("recipe-category").value =
         recipe.category;
+
+    document.getElementById("recipe-difficulte").value =
+        recipe.difficulte;
 
     document.getElementById("recipe-duration").value =
         recipe.duration || "";

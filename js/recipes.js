@@ -4,7 +4,7 @@ let recipes = [
         name: "Pâtes carbonara",
         category: "Plat",
         duration: 20,
-        difficulte: "facile",
+        difficulte: "Facile",
         description: "Une recette simple et rapide de pâtes carbonara.",
         ingredients: [
             "200g de pâtes",
@@ -28,7 +28,7 @@ let recipes = [
         name: "Cookies",
         category: "Dessert",
         duration: 25,
-        difficulte: "moyen",
+        difficulte: "Moyen",
         description: "Des cookies moelleux avec des pépites de chocolat.",
         ingredients: [
             "250g de farine",
